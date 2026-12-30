@@ -24,7 +24,8 @@ def pedir_numero(mensaje):
             return numero
         except ValueError:
             print("escribe solo numeros")
-        
+def datos_validos(peso,altura):
+    return 60 <= peso <= 90 and 1.50 <= altura <= 1.90
 
 respuesta = "s"
 personas = []
@@ -36,7 +37,7 @@ while respuesta == "s":
     print(f"hola {nombre}")
     altura = pedir_numero("ingrese su altura:")
     peso = pedir_numero("ingrese su peso:")  
-    if 60 <= peso <= 90 and 1.50 <= altura <= 1.90:
+    if datos_validos(peso,altura):
         persona=Persona(nombre,altura,peso)
         personas.append(persona)
     else:
@@ -44,7 +45,7 @@ while respuesta == "s":
     respuesta = input("seguir s/n?") 
     print(f"hay {len(personas)} persona  guardada ")
 
-    # en cada vuelta muestra la funcion clasificar() con la persona que ingresemos
+    
 conteo = {}
 for persona in personas:
             resultado = persona.clasificar() 
@@ -53,5 +54,6 @@ for persona in personas:
             conteo[resultado]= conteo.get(resultado,0)+1
 for categoria,valor in conteo.items():
     print(f"{categoria}: {valor}")
+   
    
    
