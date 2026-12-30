@@ -17,6 +17,14 @@ class Persona:
             return "normal"
         else:
             return "sobre peso"
+def pedir_numero(mensaje):
+    while True:
+        try:
+            numero = float(input(mensaje))
+            return numero
+        except ValueError:
+            print("escribe solo numeros")
+        
 
 respuesta = "s"
 personas = []
@@ -26,12 +34,8 @@ while respuesta == "s":
     
     nombre = input("ingrese su nombre :")
     print(f"hola {nombre}")
-    try:
-        peso = float(input("ingrese un peso :"))
-        altura = float(input("ingrese su altura :"))
-    except ValueError:
-        print("escribe solo numeros")
-        continue
+    altura = pedir_numero("ingrese su altura:")
+    peso = pedir_numero("ingrese su peso:")  
     if 60 <= peso <= 90 and 1.50 <= altura <= 1.90:
         persona=Persona(nombre,altura,peso)
         personas.append(persona)
